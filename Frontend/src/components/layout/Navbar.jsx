@@ -172,7 +172,7 @@ export default function Navbar() {
             ? "bg-white/70 backdrop-blur-xl shadow-[0_8px_30px_rgba(15,92,77,0.12)] border-b border-white/20"
             : "bg-white"
         }`}
-        style={{ height: "72px" }}
+        style={{ height: "62px" }}
       >
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 xl:px-0 flex items-center justify-between">
           <Link
@@ -184,7 +184,7 @@ export default function Navbar() {
               src={Logo}
               alt="WeNexa Logo"
               className="
-      h-9
+      h-14
       sm:h-12
       md:h-12
       lg:h-12
