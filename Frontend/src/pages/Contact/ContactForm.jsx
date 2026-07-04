@@ -771,26 +771,28 @@ export default function ContactForm() {
 
             <div className="mt-2 sm:mt-3 flex gap-3 min-w-0">
               <select
-                id="contact-country-code"
-                value={form.countryCode}
-                onChange={update("countryCode")}
-                aria-label="Country code"
-                className="
-                  shrink-0
-                  h-[56px]
-                  sm:h-[62px]
-                  rounded-2xl
-                  border
-                  border-slate-200
-                  bg-[#f8fafc]
-                  px-4
-                  text-sm
-                  cursor-pointer
-                  focus:outline-none
-                  focus:border-emerald-500/30
-                  focus:bg-white
-                "
-              >
+  id="contact-country-code"
+  value={form.countryCode}
+  onChange={update("countryCode")}
+  aria-label="Country code"
+  className="
+    shrink-0
+    h-[56px]
+    sm:h-[62px]
+    rounded-2xl
+    border
+    border-slate-200
+    bg-[#f8fafc]
+    appearance-none
+    px-4
+    text-sm
+    cursor-pointer
+    focus:outline-none
+    focus:border-emerald-500/30
+    focus:bg-[#f8fafc]
+    overflow-hidden
+  "
+>
                 <option value="+91">🇮🇳 +91</option>
                 <option value="+1">🇺🇸 +1</option>
                 <option value="+44">🇬🇧 +44</option>

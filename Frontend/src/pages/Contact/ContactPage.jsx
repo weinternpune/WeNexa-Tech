@@ -109,8 +109,8 @@ export default function ContactPage() {
             </span>
           </div>
 
-        <h1
-  className="
+          <h1
+            className="
     text-[1.75rem]
     sm:text-[2rem]
     md:text-[2rem]
@@ -123,14 +123,14 @@ export default function ContactPage() {
     tracking-[-0.03em]
     mb-5
   "
->
-  Let's Create{" "}
-  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0E8F6F] via-[#10b981] to-[#0E8F6F] bg-[length:200%_auto] animate-gradient">
-    Something Exceptional
-  </span>
-</h1>
-<p
-  className="
+          >
+            Let's Create{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0E8F6F] via-[#10b981] to-[#0E8F6F] bg-[length:200%_auto] animate-gradient">
+              Something Exceptional
+            </span>
+          </h1>
+          <p
+            className="
     text-slate-600
     text-[15px]
     text-left
@@ -139,37 +139,48 @@ export default function ContactPage() {
     max-w-2xl
     px-2
   "
->
-  Tell us about your project, business goals or idea. Our team will
-  reach out with the right strategy and next steps within 24 hours.
-</p>
+          >
+            Tell us about your project, business goals or idea. Our team will
+            reach out with the right strategy and next steps within 24 hours.
+          </p>
         </motion.div>
 
         {/* MAIN GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-3">
           {/* LEFT SIDE */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="flex flex-col gap-5 sm:gap-6"
+            
+            className="flex flex-col gap-2 sm:gap-3 "
+            
           >
+            <div className="px-4 mb-4">
+                  <div className="text-[#081028] text-[22px] sm:text-[24px] font-bold mb-1">
+                    Send Us a Message
+                  </div>
+
+                  <div className="text-slate-500 text-[13px] sm:text-sm leading-relaxed">
+                    Let's discuss your idea and requirements.
+                  </div>
+                </div>
             {/* CONTACT CARDS */}
-          {contactInfo.map(({ icon: Icon, label, value, href }, i) => (
-  <motion.div
-    key={label}
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{
-      duration: 0.5,
-      delay: i * 0.08,
-    }}
-    whileHover={{
-      y: -6,
-    }}
-    className="
+            {contactInfo.map(({ icon: Icon, label, value, href }, i) => (
+              <motion.div
+                key={label}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.5,
+                  delay: i * 0.08,
+                }}
+                whileHover={{
+                  y: -6,
+                }}
+                className="
       group
       relative
       overflow-hidden
@@ -182,7 +193,7 @@ export default function ContactPage() {
       backdrop-blur-xl
       p-3.5
       sm:p-4
-      lg:p-6
+      lg:p-4
       shadow-[0_8px_24px_rgba(15,23,42,0.04)]
       lg:shadow-[0_15px_50px_rgba(15,23,42,0.05)]
       transition-all
@@ -190,14 +201,14 @@ export default function ContactPage() {
       hover:border-emerald-500/20
       hover:shadow-[0_25px_80px_rgba(16,185,129,0.10)]
     "
-  >
-    {/* GLOW */}
-    <div className="absolute top-0 right-0 w-[80px] h-[80px] sm:w-[100px] sm:h-[100px] lg:w-[180px] lg:h-[180px] bg-emerald-500/5 blur-[40px] lg:blur-[70px] rounded-full opacity-0 group-hover:opacity-100 transition-all duration-700" />
+              >
+                {/* GLOW */}
+                <div className="absolute top-0 right-0 w-[80px] h-[80px] sm:w-[100px] sm:h-[100px] lg:w-[180px] lg:h-[180px] bg-emerald-500/5 blur-[40px] lg:blur-[70px] rounded-full opacity-0 group-hover:opacity-100 transition-all duration-700" />
 
-    <div className="relative z-10 flex items-start gap-2.5">
-      {/* ICON */}
-      <div
-        className="
+                <div className="relative z-10 flex items-start gap-2.5">
+                  {/* ICON */}
+                  <div
+                    className="
           w-8
           h-8
           sm:w-9
@@ -216,17 +227,17 @@ export default function ContactPage() {
           border-emerald-500/10
           shrink-0
         "
-      >
-        <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5 text-emerald-600" />
-      </div>
+                  >
+                    <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5 text-emerald-600" />
+                  </div>
 
-      {/* CONTENT */}
-      <div className="min-w-0 flex-1">
-        <div
-          className="
+                  {/* CONTENT */}
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className="
             text-[8px]
-            sm:text-[9px]
-            lg:text-[11px]
+sm:text-[7.5px]
+lg:text-[9px]
             uppercase
             tracking-[0.12em]
             lg:tracking-[0.2em]
@@ -235,55 +246,55 @@ export default function ContactPage() {
             lg:mb-2
             font-semibold
           "
-        >
-          {label}
-        </div>
+                    >
+                      {label}
+                    </div>
 
-        {href ? (
-          <a
-            href={href}
-            className="
+                    {href ? (
+                      <a
+                        href={href}
+                        className="
               block
               text-[#081028]
               text-[12px]
               sm:text-[13px]
-              lg:text-[16px]
+              lg:text-[14px]
               font-semibold
               leading-relaxed
               hover:text-emerald-600
               transition-colors
             "
-            style={{
-              overflowWrap: "anywhere",
-              wordBreak: "break-word",
-            }}
-          >
-            {value}
-          </a>
-        ) : (
-          <div
-            className="
+                        style={{
+                          overflowWrap: "anywhere",
+                          wordBreak: "break-word",
+                        }}
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <div
+                        className="
               text-[#081028]
               text-[12px]
               sm:text-[13px]
-              lg:text-[17px]
+              lg:text-[14px]
               font-semibold
               leading-relaxed
             "
-            style={{
-              overflowWrap: "anywhere",
-            }}
-          >
-            {value}
-          </div>
-        )}
-      </div>
-    </div>
-  </motion.div>
-))}
+                        style={{
+                          overflowWrap: "anywhere",
+                        }}
+                      >
+                        {value}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
 
             {/* PROCESS CARD */}
-           <motion.div
+          <motion.div
   initial={{ opacity: 0, y: 40 }}
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true }}
@@ -291,47 +302,48 @@ export default function ContactPage() {
   className="
     relative
     overflow-hidden
-    rounded-[22px]
-    sm:rounded-[32px]
-    md:rounded-[36px]
+    rounded-[16px]
+    sm:rounded-[22px]
+    md:rounded-[26px]
     bg-[#081028]
-    p-4
-    sm:p-6
-    md:p-7
+    p-6
+    sm:p-5
+    md:p-6
     border
     border-white/10
-    shadow-[0_15px_50px_rgba(15,23,42,0.12)]
-    sm:shadow-[0_25px_80px_rgba(15,23,42,0.18)]
+    shadow-[0_8px_28px_rgba(15,23,42,0.12)]
+    sm:shadow-[0_14px_45px_rgba(15,23,42,0.18)]
   "
 >
+
   {/* GLOW */}
-  <div className="absolute bottom-[-40px] left-[-40px] w-[120px] h-[120px] sm:w-[220px] sm:h-[220px] bg-emerald-500/10 blur-[60px] sm:blur-[90px] rounded-full" />
+  <div className="absolute bottom-[-30px] left-[-30px] w-[80px] h-[80px] sm:w-[150px] sm:h-[150px] bg-emerald-500/10 blur-[40px] sm:blur-[65px] rounded-full" />
 
   <div className="relative z-10">
     <div
       className="
         flex
         items-center
-        gap-2
-        sm:gap-3
-        mb-4
-        sm:mb-7
+        gap-1.5
+        sm:gap-2
+        mb-2.5
+        sm:mb-4
       "
     >
-      <div className="w-8 sm:w-10 h-[2px] bg-emerald-400" />
+      <div className="w-5 sm:w-7 h-[2px] bg-emerald-400" />
 
-      <span className="text-white uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[9px] sm:text-xs font-semibold">
+      <span className="text-white uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[7px] sm:text-[9px] font-semibold">
         Process
       </span>
     </div>
 
-    <h3 className="text-white text-[18px] sm:text-2xl font-bold mb-4 sm:mb-7 leading-snug">
+    <h3 className="text-white text-[13px] sm:text-lg font-bold mb-2.5 sm:mb-4 leading-snug">
       What Happens
       <br />
       After You Contact Us?
     </h3>
 
-    <div className="flex flex-col gap-2.5 sm:gap-4">
+    <div className="flex flex-col gap-1.5 sm:gap-2.5">
       {[
         "We review your enquiry within 24 hrs",
         "A discovery call is scheduled",
@@ -340,35 +352,35 @@ export default function ContactPage() {
       ].map((step, i) => (
         <motion.div
           key={i}
-          whileHover={{ x: 6 }}
+          whileHover={{ x: 3 }}
           className="
             flex
             items-start
-            gap-3
-            rounded-xl
-            sm:rounded-2xl
+            gap-2
+            rounded-md
+            sm:rounded-lg
             border
             border-white/5
             bg-white/[0.03]
-            p-3
-            sm:p-4
+            p-2
+            sm:p-2.5
             transition-all
           "
         >
           <div
             className="
-              w-7
-              h-7
-              sm:w-8
-              sm:h-8
+              w-5
+              h-5
+              sm:w-6
+              sm:h-6
               rounded-full
               bg-emerald-500/15
               flex
               items-center
               justify-center
               text-emerald-400
-              text-[11px]
-              sm:text-sm
+              text-[9px]
+              sm:text-[11px]
               font-semibold
               shrink-0
             "
@@ -376,7 +388,7 @@ export default function ContactPage() {
             {i + 1}
           </div>
 
-          <div className="text-slate-300 text-[11px] sm:text-sm leading-relaxed">
+          <div className="text-slate-300 text-[9px] sm:text-[11px] leading-relaxed">
             {step}
           </div>
         </motion.div>
@@ -387,73 +399,66 @@ export default function ContactPage() {
           </motion.div>
 
           {/* RIGHT */}
-         <motion.div
-         initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-           transition={{ duration: 0.7 }}
-           className="lg:col-span-2"
-      > 
-  <div
-    className="
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-2"
+          >
+            <div
+              className="
       relative
       rounded-[24px]
       sm:rounded-[28px]
       md:rounded-[32px]
-
+mt-4
       overflow-hidden
     "
+            >
+              {/* TOP BAR */}
+           {/* TOP BAR */}
+<div
+  className="
+    flex
+    items-center
+
+    px-4
+    sm:px-5
+    md:px-6
+    py-4
+    sm:py-5
+
+    border-b
+    border-slate-100
+  "
+>
+  {/* Left Content (optional) */}
+  {/* <h3 className="font-semibold text-slate-900">Contact Us</h3> */}
+
+  <div
+    className="
+      hidden
+      md:flex
+      ml-auto
+      items-center
+      gap-2
+      text-emerald-600
+      font-medium
+      text-sm
+    "
   >
-    {/* TOP BAR */}
-    <div
-      className="
-        flex
-        flex-col
-        sm:flex-row
-        sm:items-center
-        sm:justify-between
-        gap-3
-        px-4
-        sm:px-5
-        md:px-6
-        py-4
-        sm:py-5
-        border-b
-        border-slate-100
-      "
-    >
-      <div>
-        <div className="text-[#081028] text-[22px] sm:text-[24px] font-bold mb-1">
-          Send Us a Message
-        </div>
-
-        <div className="text-slate-500 text-[13px] sm:text-sm leading-relaxed">
-          Let's discuss your idea and requirements.
-        </div>
-      </div>
-
-      <div
-        className="
-          hidden
-          md:flex
-          items-center
-          gap-2
-          text-emerald-600
-          font-medium
-          text-sm
-        "
-      >
-        Quick Response
-        <ArrowRight className="w-4 h-4" />
-      </div>
-    </div>
-
-    {/* FORM */}
-    <div className="p-2 sm:p-4 md:p-3 lg:p-3">
-      <ContactForm />
-    </div>
+    Quick Response
+    <ArrowRight className="w-4 h-4" />
   </div>
-</motion.div>
+</div>
+
+              {/* FORM */}
+              <div className="p-2 sm:p-4 md:p-3 lg:p-3">
+                <ContactForm />
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>

@@ -358,7 +358,7 @@ export default function Footer() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email address"
-                      className="w-full bg-transparent py-4 pl-5 pr-20 text-white text-sm placeholder:text-white/25 focus:outline-none"
+                      className="w-full bg-transparent py-4 pl-5 pr-20 text-white text-sm placeholder:text-white/25 focus:outline-none newsletter-form"
                       disabled={loading}
                     />
 

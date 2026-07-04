@@ -2,6 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Chrome / Edge Autofill Transparent Fix */
+
+input,
+textarea,
+select {
+  border-radius: inherit;
+  background: transparent;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+
+
+/* Keep rounded corners after autofill */
+
+input,
+textarea,
+select {
+  border-radius: 1rem !important; /* rounded-2xl */
+  overflow: hidden;
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill,
+input:-webkit-autofill:hover,
+textarea:-webkit-autofill:hover,
+select:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #081028 !important;
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+  background: transparent !important;
+  background-clip: padding-box !important;
+  transition: background-color 99999s ease-in-out 0s;
+  border-radius: inherit;
+}
+select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #f8fafc inset !important;
+ 
+  border-radius: 1rem !important;
+  overflow: hidden !important;
+  background-clip: padding-box !important;
+}
+
+  /* Newsletter Autofill */
+.newsletter-form input:-webkit-autofill,
+.newsletter-form input:-webkit-autofill:hover,
+.newsletter-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: white !important;
+}
+
+
 .glass {
   backdrop-filter: blur(12px);
   background: rgba(255, 255, 255, 0.05);
