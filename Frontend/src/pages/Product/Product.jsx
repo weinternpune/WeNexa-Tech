@@ -32,7 +32,7 @@ const products = [
     pricing: [
       {
         tier: "Starter",
-        price: "₹999",
+        price: "₹599",
         period: "/month",
         features: [
           "Up to 50 invoices/mo",
@@ -43,7 +43,7 @@ const products = [
       },
       {
         tier: "Growth",
-        price: "₹2,499",
+        price: "₹1,599",
         period: "/month",
         features: [
           "Unlimited invoices",
@@ -89,7 +89,7 @@ const products = [
     pricing: [
       {
         tier: "Starter",
-        price: "₹1,499",
+        price: "₹599",
         period: "/month",
         features: [
           "Up to 25 employees",
@@ -100,7 +100,7 @@ const products = [
       },
       {
         tier: "Growth",
-        price: "₹3,499",
+        price: "₹1,599",
         period: "/month",
         features: [
           "Up to 100 employees",
@@ -144,7 +144,7 @@ const products = [
     pricing: [
       {
         tier: "Starter",
-        price: "₹1,299",
+        price: "₹999",
         period: "/month",
         features: [
           "Up to 500 contacts",
@@ -155,7 +155,7 @@ const products = [
       },
       {
         tier: "Growth",
-        price: "₹2,999",
+        price: "₹1,799",
         period: "/month",
         features: [
           "Unlimited contacts",

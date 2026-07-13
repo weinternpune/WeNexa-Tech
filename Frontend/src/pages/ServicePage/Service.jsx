@@ -39,8 +39,8 @@ const services = [
       "AWS",
       "Vercel",
     ],
-    timeline: "4–12 weeks",
-    startingPrice: "₹75,000",
+    timeline: "2–12 weeks",
+    startingPrice: "₹10,000",
   },
 
   {
@@ -71,7 +71,7 @@ const services = [
       "Razorpay",
     ],
     timeline: "8–16 weeks",
-    startingPrice: "₹1,50,000",
+    startingPrice: "₹35,000",
   },
 
   {
@@ -102,7 +102,7 @@ const services = [
       "Airflow",
     ],
     timeline: "4–10 weeks",
-    startingPrice: "₹1,00,000",
+    startingPrice: "₹30,000",
   },
 
   {
@@ -133,7 +133,7 @@ const services = [
       "Zabbix",
     ],
     timeline: "Monthly retainer",
-    startingPrice: "₹25,000/mo",
+    startingPrice: "₹15,000/mo",
   },
 
   {
@@ -164,7 +164,7 @@ const services = [
       "AWS",
     ],
     timeline: "8–24 weeks",
-    startingPrice: "₹2,00,000",
+    startingPrice: "₹1,00,000",
   },
 ];
 

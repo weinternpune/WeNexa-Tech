@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: 30, suffix: "+", label: "Happy Clients", desc: "From startups to enterprises" },
-  { value: 99, suffix: "%", label: "Retention", desc: "Long-term partnerships" },
+  { value: 80, suffix: "+", label: "Happy Clients", desc: "From startups to enterprises" },
+  { value: 98, suffix: "%", label: "Retention", desc: "Long-term partnerships" },
   { value: 3, suffix: "+", label: "Countries", desc: "India, UAE & beyond" },
   { value: 24, suffix: "/7", label: "Support", desc: "Always available" },
 ];
@@ -75,7 +75,7 @@ export default function StatsSection() {
               </div>
 
               <div className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0f172a]">
-                <CountUp target={50} suffix="+" />
+                <CountUp target={100} suffix="+" />
               </div>
 
               <h3 className="mt-2 text-lg sm:text-xl font-semibold text-[#0f172a]">

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 const stats = [
-  { value: "800+", label: "Happy Clients" },
+  { value: "50+", label: "Happy Clients" },
   { value: "2500+", label: "Projects Delivered" },
   { value: "98%", label: "Client Retention" },
   { value: "4.9/5", label: "Client Rating", stars: true },
@@ -262,8 +262,8 @@ const HeroSection = () => {
 
                     {/* Number */}
                     <h3 className="text-white text-[14px] min-[380px]:text-[15px] sm:text-[22px] font-black leading-none tracking-tight">
-                      {index === 0 && <CountUp end={800} suffix="+" />}
-                      {index === 1 && <CountUp end={2500} suffix="+" />}
+                      {index === 0 && <CountUp end={100} suffix="+" />}
+                      {index === 1 && <CountUp end={150} suffix="+" />}
                       {index === 2 && <CountUp end={98} suffix="%" />}
                       {index === 3 && <CountUp end={4.9} suffix="/5" decimal />}
                     </h3>

@@ -1,8 +1,16 @@
 import { ArrowRight, Target, Zap, Heart, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useEffect } from "react";
 
-import founderImage1 from "../../assets/images/Founder_WeIntern.png";
+import founderImage1 from "../../assets/images/Founder_WeIntern.jpg";
+import CoFounder from "../../assets/images/Co-founder & Hr Wenexa.jpg";
+import Ayush from "../../assets/images/Ayush.png";
+import Priyanka from "../../assets/images/Priyanka_Wenexa.jpeg";
+import Uttam from "../../assets/images/Uttam_Wenexa.jpeg";
+import Atasi from "../../assets/images/Atasi_Wenexa.jpeg";
+import Amiya from "../../assets/images/Amiya_Wenexa.jpeg"
 
 const values = [
   {
@@ -27,34 +35,40 @@ const values = [
   },
 ];
 
-const team = [
-  {
-    name: "Founder, WeIntern",
-    role: "CEO & Strategy",
-    image: founderImage1,
-  },
-  {
-    name: "Head of Engineering",
-    role: "Technology Lead",
-    // image: founderImage1,
-  },
-  {
-    name: "Head of Design",
-    role: "Creative Director",
-    // image: founderImage1,
-  },
-  {
-    name: "Head of Sales",
-    role: "Business Growth",
-    // image: founderImage1,
-  },
-];
-
 const stats = [
   { value: "50+", label: "Projects Delivered" },
   { value: "30+", label: "Global Clients" },
   { value: "5+", label: "Products Built" },
   { value: "3+", label: "Countries Served" },
+];
+const mobileTeam = [
+  {
+    name: "Ayush Patel",
+    role: "Lead Developer",
+    image: Ayush,
+  },
+  {
+    name: "Priyanka Sahu",
+    role: "Data Scientist",
+    image: Priyanka,
+  },
+  {
+    name: "Uttam Kumar",
+    role: "Technology Head",
+    image: Uttam,
+  },
+  {
+    name: "Amiya Samal",
+    role: "Backend Developer",
+    image:
+      Amiya
+  },
+  {
+    name: "Atasi Pradhan",
+    role: "AI Developer",
+    image:
+      Atasi
+  },
 ];
 
 const fadeUp = {
@@ -80,6 +94,25 @@ const stagger = {
 };
 
 export default function AboutPage() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+const nextSlide = () => {
+  setCurrentSlide((prev) => (prev + 1) % mobileTeam.length);
+};
+
+const prevSlide = () => {
+  setCurrentSlide((prev) =>
+    prev === 0 ? mobileTeam.length - 1 : prev - 1
+  );
+};
+
+useEffect(() => {
+  const timer = setInterval(() => {
+    nextSlide();
+  }, 3500);
+
+  return () => clearInterval(timer);
+}, []);
   return (
     <div className="relative overflow-hidden bg-white pt-20 md:pt-28 pb-16 md:pb-24">
       {/* BACKGROUND */}
@@ -93,154 +126,326 @@ export default function AboutPage() {
         className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10"
         style={{ marginTop: "10px" }}
       >
-{/* HERO */}
-<div
-  className="
-    w-full
-    max-w-5xl
-    mr-auto lg:mx-auto
-    mb-16 md:mb-28
-  "
->
-  <motion.div
+
+{/* ========================= ABOUT SECTION ========================= */}
+<div className="space-y-10 md:space-y-10 lg:space-y-10 mb-20 md:mb-24 lg:mb-16 px-4">
+
+  {/* ================= SECTION 1 ================= */}
+  <motion.section
     variants={fadeUp}
     initial="hidden"
-    animate="show"
+    whileInView="show"
+    viewport={{ once: true }}
+  >
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 items-center max-w-6xl mx-auto">
+
+      {/* Content */}
+    {/* Content */}
+<div className="w-full max-w-xl mx-auto lg:mx-0 text-left">
+
+  <span className="inline-block mb-2 text-[10px] uppercase tracking-[0.22em] font-semibold text-[#0E8F6F]">
+    Our Journey
+  </span>
+
+  <h2
     className="
-      flex flex-col
-      items-start lg:items-center
-      text-left lg:text-center
+      text-[1.45rem]
+      sm:text-[1.7rem]
+      md:text-[1.95rem]
+      lg:text-[2.15rem]
+      xl:text-[2.3rem]
+      font-bold
+      leading-tight
+      tracking-[-0.03em]
+      text-[#0f172a]
+      lg:whitespace-nowrap
     "
   >
-    {/* Badge */}
-    <div
-      className="
-        inline-flex items-center gap-2
-        text-[10px] sm:text-xs
-        tracking-[0.22em]
-        text-[#0E8F6F]
-        uppercase
-        px-2
-        mb-5 md:mb-6
-        font-semibold
-      "
-    >
-      <div className="w-2 h-2 rounded-full bg-[#0E8F6F] animate-pulse" />
-      About Wenexa Tech
+    Discover our journey and what drives us
+  </h2>
+<p
+  className="
+    mt-4
+    w-full
+    max-w-[560px]
+    text-left
+    text-[13px]
+    sm:text-[14px]
+    leading-6
+    text-[#475569]
+  "
+>
+ Wenexa Tech was founded with a vision to redefine how businesses embrace technology. By combining human creativity with the power of AI and automation, we build solutions that don't just meet today's needs—they prepare organizations for tomorrow's opportunities.
+</p>
+ <Link
+  to="/contact"
+  className="
+    hidden
+    md:inline-flex
+    group
+    relative
+    items-center
+    justify-center
+    gap-2
+    mt-7
+    overflow-hidden
+    rounded-full
+    bg-[#0f172a]
+    px-8
+    py-3.5
+    text-[14px]
+    font-semibold
+    text-white
+    shadow-[0_12px_30px_rgba(15,23,42,0.22)]
+    transition-all
+    duration-300
+    hover:-translate-y-1
+    hover:shadow-[0_18px_40px_rgba(15,23,42,0.28)]
+  "
+>
+  {/* Shine Effect */}
+  <span
+    className="
+      absolute
+      inset-0
+      -translate-x-[150%]
+      skew-x-[-25deg]
+      bg-gradient-to-r
+      from-transparent
+      via-white/40
+      to-transparent
+      transition-transform
+      duration-1000
+      group-hover:translate-x-[180%]
+    "
+  />
+
+  <span className="relative z-10">Get Started</span>
+
+  <ArrowRight
+    size={18}
+    className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
+  />
+</Link>
+
+</div>
+
+      {/* Image */}
+      <div className="flex justify-center lg:justify-end">
+        <div className="relative group w-full max-w-[240px] sm:max-w-[270px] md:max-w-[300px] lg:max-w-[330px]">
+
+          <img
+            src={founderImage1}
+            alt="Ashwin Gurao"
+            className="
+              w-full
+              h-[280px]
+              sm:h-[320px]
+              md:h-[350px]
+              lg:h-[390px]
+              rounded-[22px]
+              object-cover
+              shadow-[0_18px_40px_rgba(15,23,42,0.12)]
+            "
+          />
+
+          <div
+            className="
+              absolute
+              inset-0
+              rounded-[22px]
+              bg-gradient-to-t
+              from-black/80
+              via-black/30
+              to-transparent
+              flex
+              items-end
+              p-4
+              opacity-100
+              lg:opacity-0
+              lg:group-hover:opacity-100
+              transition-all
+              duration-500
+            "
+          >
+            <div className="translate-y-0 lg:translate-y-4 lg:group-hover:translate-y-0 transition-all duration-500">
+              <h3 className="text-white text-base font-semibold">
+                Ashwin Gurao
+              </h3>
+
+              <p className="text-white/80 text-xs mt-1">
+                Founder & CEO
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </motion.section>
+
+  {/* ================= SECTION 2 ================= */}
+<motion.section
+  variants={fadeUp}
+  initial="hidden"
+  whileInView="show"
+  viewport={{ once: true }}
+>
+  <div className="grid grid-cols-1 lg:grid-cols-[330px_1fr] gap-8 lg:gap-8 items-center max-w-6xl mx-auto">
+
+    {/* Image */}
+    <div className="order-2 lg:order-1 flex justify-center lg:justify-start">
+
+      <div className="relative group w-full max-w-[240px] sm:max-w-[270px] md:max-w-[300px] lg:max-w-[330px]">
+
+        <img
+          src={CoFounder}
+          alt="Namita Gope"
+          className="
+            w-full
+            h-[280px]
+            sm:h-[320px]
+            md:h-[350px]
+            lg:h-[390px]
+            rounded-[22px]
+            object-cover
+            shadow-[0_18px_40px_rgba(15,23,42,0.12)]
+          "
+        />
+
+        <div
+          className="
+            absolute
+            inset-0
+            rounded-[22px]
+            bg-gradient-to-t
+            from-black/80
+            via-black/30
+            to-transparent
+            flex
+            items-end
+            p-4
+            opacity-100
+            lg:opacity-0
+            lg:group-hover:opacity-100
+            transition-all
+            duration-500
+          "
+        >
+          <div className="translate-y-0 lg:translate-y-4 lg:group-hover:translate-y-0 transition-all duration-500">
+            <h3 className="text-white text-base font-semibold">
+              Namita Gope
+            </h3>
+
+            <p className="text-white/80 text-xs mt-1">
+              Co-Founder & HR
+            </p>
+          </div>
+        </div>
+
+      </div>
+
     </div>
 
-    {/* Heading */}
-    <h1
-  className="
-    text-[1.75rem]
-    sm:text-[2rem]
-    md:text-[2rem]
-    lg:text-[3rem]
-    xl:text-[3rem]
-    font-bold
-    text-[#0f172a]
-    leading-[1.1]
-    tracking-[-0.03em]
-    mb-6
-    px-2 lg:px-0
-  "
->
-  Technology That
-  <br className="block sm:hidden" />
+    {/* Content */}
+    <div className="order-1 lg:order-2 w-full max-w-xl text-left">
 
-  <span className="text-[#0f172a]/35">
-    {" "}Fuels Growth
-  </span>
-</h1>
+      <span className="inline-block mb-2 text-[10px] uppercase tracking-[0.22em] font-semibold text-[#0E8F6F]">
+        Our Expertise
+      </span>
 
-    {/* Description */}
-    <p
-      className="
-        text-[#0f172a]/65
-        text-[15px]
-        sm:text-lg
-        text-left lg:text-center
-        px-2 lg:px-0
-        leading-relaxed
-        max-w-3xl
-        lg:mx-auto
-        mb-8 md:mb-10
-      "
-    >
-      Wenexa Tech is the technology division of WeIntern — delivering
-      premium digital products, enterprise systems, and scalable
-      innovation for modern businesses.
-    </p>
+      <h2
+        className="
+          text-[1.45rem]
+          sm:text-[1.7rem]
+          md:text-[1.95rem]
+          lg:text-[2.15rem]
+          xl:text-[2.3rem]
+          font-bold
+          leading-tight
+          tracking-[-0.03em]
+          text-[#0f172a]
+          lg:whitespace-nowrap
+        "
+      >
+        Explore the purpose behind our journey
+      </h2>
 
-    {/* CTA */}
-    <div
-  className="
-    flex flex-row
-    items-center
-    lg:justify-center
-    gap-3 sm:gap-4
-    w-full
-  "
->
+      <p
+        className="
+          mt-4
+          max-w-[560px]
+          text-left
+          text-[13px]
+          sm:text-[14px]
+          leading-6
+          text-[#475569]
+        "
+      >
+        We started Wenexa Tech with one belief: technology should empower people, simplify complexity, and help businesses unlock opportunities that create lasting impact.
+      </p>
+
+    </div>
+
+  </div>
+</motion.section>
+
+{/* Mobile Only CTA */}
+<div className="flex justify-center lg:hidden mt-8">
   <Link
     to="/contact"
     className="
-      relative overflow-hidden
-      group inline-flex items-center justify-center gap-2
-      flex-1 sm:w-[190px]
-      max-w-[180px] sm:max-w-[260px]
-      h-[56px]
-      px-4 sm:px-6
-      rounded-[18px]
+      group
+      relative
+      inline-flex
+      items-center
+      justify-center
+      gap-2
+      overflow-hidden
+      rounded-full
       bg-[#0f172a]
+      px-12
+      py-4
+      min-w-[240px]
+      text-[15px]
+      font-semibold
       text-white
-      text-sm font-semibold
-      transition-all duration-500
-      hover:bg-[#111827]
-      hover:shadow-[0_20px_45px_rgba(15,23,42,0.18)]
-      hover:-translate-y-[2px]
+      shadow-[0_12px_30px_rgba(15,23,42,0.22)]
+      transition-all
+      duration-300
+      hover:-translate-y-1
+      hover:shadow-[0_18px_40px_rgba(15,23,42,0.28)]
     "
   >
+    {/* Shine Effect */}
     <span
       className="
-        absolute inset-0
-        -translate-x-[120%]
-        bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.22),transparent)]
-        group-hover:translate-x-[120%]
-        transition-transform duration-1000
+        absolute
+        inset-0
+        -translate-x-[150%]
+        skew-x-[-25deg]
+        bg-gradient-to-r
+        from-transparent
+        via-white/40
+        to-transparent
+        transition-transform
+        duration-1000
+        group-hover:translate-x-[180%]
       "
     />
 
-    <span className="relative z-10">Work With Us</span>
+    <span className="relative z-10">Get Started</span>
 
-    <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-  </Link>
-
-  <Link
-    to="/portfolio"
-    className="
-      inline-flex items-center justify-center
-      flex-1 sm:w-[190px]
-      max-w-[180px] sm:max-w-[260px]
-      h-[56px]
-      px-4 sm:px-6
-      rounded-[18px]
-      border border-[#dbe1e7]
-      bg-white
-      text-[#0f172a]
-      text-sm font-semibold
-      transition-all duration-500
-      hover:border-[#0E8F6F]/20
-      hover:bg-[#0E8F6F]/[0.03]
-      hover:-translate-y-[2px]
-    "
-  >
-    Explore Work
+    <ArrowRight
+      size={18}
+      className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
+    />
   </Link>
 </div>
-  </motion.div>
-</div>
 
+
+</div>
         {/* ORIGIN SECTION */}
     <motion.div
   variants={fadeUp}
@@ -251,6 +456,7 @@ export default function AboutPage() {
     relative overflow-hidden
     rounded-[32px] md:rounded-[40px]
     bg-[#0f172a]
+
     p-6 sm:p-8 lg:p-12 xl:p-16
     mb-16 md:mb-28
     shadow-[0_30px_120px_rgba(15,23,42,0.16)]
@@ -285,11 +491,11 @@ export default function AboutPage() {
 
       <h2
   className="
-    text-[1.3rem]
+    text-[1.2rem]
     sm:text-[1.5rem]
     md:text-[2rem]
-    lg:text-[3rem]
-    xl:text-[3rem]
+    lg:text-[2.2rem]
+    xl:text-[2.5rem]
     font-bold
     text-white
     leading-[1.1]
@@ -352,57 +558,58 @@ export default function AboutPage() {
 </motion.div>
 
         {/* VALUES */}
-        <div className="mb-16 md:mb-28">
-      <motion.div
+        <div className="mb-10 ">
+    <motion.div
   variants={fadeUp}
   initial="hidden"
   whileInView="show"
   viewport={{ once: true }}
   className="
-    text-left lg:text-center
+    text-left 
+    px-2
     max-w-3xl
-    mx-0 lg:mx-auto
+  
     mb-10 md:mb-14
   "
 >
-  <div className="inline-flex items-center px-2 gap-2 text-[10px] sm:text-xs tracking-[0.22em] text-[#0E8F6F] uppercase mb-5 md:mb-6 font-semibold">
+  <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs tracking-[0.22em] text-[#0E8F6F] uppercase mb-5 md:mb-6 font-semibold">
     Core Values
   </div>
 
   <h2
-  className="
-    text-[1.75rem]
-    sm:text-[2rem]
-    md:text-[2rem]
-    lg:text-[3rem]
-    xl:text-[3rem]
-    font-bold
-    text-[#0f172a]
-    leading-[1.1]
-    tracking-[-0.03em]
-    mb-5
-    px-2
-  "
->
-  Principles That
-  <br className="block sm:hidden" />
-  <span className="text-[#0f172a]/45">
-    {" "}Drive Everything
-  </span>
-</h2>
+    className="
+      text-[1.75rem]
+      sm:text-[2rem]
+      md:text-[2rem]
+      lg:text-[2.5rem]
+      xl:text-[3rem]
+      font-bold
+      text-[#0f172a]
+      leading-[1.1]
+      tracking-[-0.03em]
+      mb-5
+      px-0
+    "
+  >
+    Principles That
+    <br className="block sm:hidden" />
+    <span className="text-[#0f172a]/45">
+      {" "}Drive Everything
+    </span>
+  </h2>
 
-<p
-  className="
-    text-[#0f172a]/60
-    text-[15px]
-    sm:text-lg
-    leading-relaxed
-    px-2
-  "
->
-  The systems, standards, and mindset that shape every solution we
-  build.
-</p>
+  <p
+    className="
+      text-[#0f172a]/60
+      text-[15px]
+      sm:text-lg
+      leading-relaxed
+      px-0
+    "
+  >
+    The systems, standards, and mindset that shape every solution we
+    build.
+  </p>
 </motion.div>
 
 <motion.div
@@ -430,7 +637,7 @@ export default function AboutPage() {
         group
       "
     >
-      {/* Accent Line */}
+    
 
       {/* Hover Glow */}
       <div className="absolute inset-0 bg-[#0E8F6F]/[0.015] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -480,130 +687,375 @@ export default function AboutPage() {
 </motion.div>
         </div>
 
-        {/* TEAM */}
-        <div>
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] bg-[#0E8F6F]/[0.05] blur-[140px]" />
-          </div>
+<section className="py-10 sm:py-10 lg:py-10">
+  <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
-          <motion.div
-  variants={fadeUp}
-  initial="hidden"
-  whileInView="show"
-  viewport={{ once: true }}
-  className="
-    text-left lg:text-center
-    max-w-3xl
-    mx-auto
-    mb-10 md:mb-14
-    relative z-10
-  "
->
-  <div className="inline-flex items-center px-2 gap-2 text-[10px] sm:text-xs tracking-[0.22em] uppercase text-[#0E8F6F] font-semibold mb-5">
-    <div className="w-2 h-2 rounded-full bg-[#0E8F6F] animate-pulse" />
-    Team
-  </div>
+    <div className="grid lg:grid-cols-2 gap-14 lg:gap-16 xl:gap-24 items-center">
 
-  <h2
-  className="
-    text-[1.75rem]
+      
+     {/* Left Content */}
+<div className="max-w-lg">
+
+  {/* Badge */}
+  <span className="inline-flex items-center rounded-full bg-[#0E8F6F]/10 px-3 py-1 text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-[#0E8F6F]">
+    Our Team
+  </span>
+
+  {/* Heading */}
+  <h2 className="
+    mt-5
+    text-left
+    text-[1.7rem]
     sm:text-[2rem]
-    md:text-[2rem]
-    lg:text-[3rem]
-    xl:text-[3rem]
+    md:text-[2.6rem]
+    lg:text-[2.5rem]
     font-bold
     text-[#0f172a]
-    leading-[1.1]
+    leading-[1.08]
     tracking-[-0.03em]
-    mb-5
-    px-2
-  "
->
-  People Behind
-  <br className="block sm:hidden" />
-  <span className="text-[#0f172a]/45">
-    {" "}The Innovation
-  </span>
-</h2>
+  ">
+    Meet the
+ 
+    People Behind
+    <span className="text-[#0E8F6F]"> Wenexa</span>
+  </h2>
 
-<p
-  className="
-    text-[#0f172a]/60
-    text-[15px]
-    sm:text-lg
-    leading-relaxed
-    px-2
-  "
->
-  Strategists, engineers, designers, and builders creating modern
-  digital experiences.
-</p>
-</motion.div>
+  {/* Description */}
+  <p className="
+    mt-5
+    max-w-md
+    text-left
+    text-[13px]
+    sm:text-[14px]
+    lg:text-[15px]
+    leading-7
+    text-slate-600
+  ">
+    Behind every successful product is a passionate team focused on
+    innovation, collaboration, and building digital solutions that help
+    businesses scale with confidence.
+  </p>
 
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="relative z-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5"
-          >
-            {team.map((member) => (
-              <motion.div
-                key={member.name}
-                variants={fadeUp}
-                whileHover={{ y: -8 }}
-                className="
-                  group relative overflow-hidden
-                  rounded-[26px]
-                  border border-[#e5e7eb]
-                  bg-white
-                  shadow-[0_12px_40px_rgba(15,23,42,0.05)]
-                "
-              >
-                <div className="relative h-[300px] sm:h-[360px] overflow-hidden">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="
-                      w-full h-full object-cover
-                      transition-all duration-700
-                      group-hover:scale-110
-                    "
-                  />
+  {/* Stats */}
+  <div className="mt-8 grid grid-cols-3 gap-5">
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/20 to-transparent opacity-95" />
+    <div>
+      <h3 className="text-[1.5rem] lg:text-[2rem] font-bold text-[#0f172a]">
+        15+
+      </h3>
+      <p className="mt-1 text-[11px] lg:text-xs text-slate-500">
+        Team Members
+      </p>
+    </div>
 
-                  <div
-                    className="
-                      absolute top-4 sm:top-5 left-4 sm:left-5
-                      px-3 sm:px-4 py-2 rounded-full
-                      bg-white/10 backdrop-blur-xl
-                      border border-white/15
-                      text-white text-[10px] sm:text-[11px]
-                      tracking-[0.18em]
-                      uppercase
-                      font-semibold
-                    "
-                  >
-                    Wenexa Team
-                  </div>
+    <div>
+      <h3 className="text-[1.5rem] lg:text-[2rem] font-bold text-[#0f172a]">
+        50+
+      </h3>
+      <p className="mt-1 text-[11px] lg:text-xs text-slate-500">
+        Projects Delivered
+      </p>
+    </div>
 
-                  <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-                    <div className="w-12 h-[2px] bg-[#0E8F6F] rounded-full mb-4 transition-all duration-500 group-hover:w-20" />
+    <div>
+      <h3 className="text-[1.5rem] lg:text-[2rem] font-bold text-[#0f172a]">
+        98%
+      </h3>
+      <p className="mt-1 text-[11px] lg:text-xs text-slate-500">
+        Client Satisfaction
+      </p>
+    </div>
 
-                    <h3 className="text-white text-[17px] sm:text-xl font-semibold mb-1 transition-all duration-300 group-hover:translate-x-1">
-                      {member.name}
-                    </h3>
+  </div>
 
-                    <p className="text-white/65 text-[13px] sm:text-sm mb-5">
-                      {member.role}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+</div>
+
+
+{/* Premium Mobile Team Card */}
+<div className="lg:hidden mt-0 flex justify-center">
+
+  <div
+    className="
+      relative
+      w-full
+      max-w-[320px]
+      h-[430px]
+      overflow-hidden
+      rounded-[34px]
+      shadow-[0_30px_70px_rgba(15,23,42,0.18)]
+      bg-[#0f172a]
+      group
+    "
+  >
+
+    {/* Image */}
+    <img
+      src={mobileTeam[currentSlide].image}
+      alt={mobileTeam[currentSlide].name}
+      className="
+        absolute
+        inset-0
+        w-full
+        h-full
+        object-cover
+        transition-all
+        duration-700
+        group-hover:scale-[1.04]
+      "
+    />
+
+    {/* Gradient */}
+    <div
+      className="
+        absolute
+        inset-0
+        bg-gradient-to-t
+        from-[#020617]
+        via-[#020617]/25
+        to-transparent
+      "
+    />
+
+    {/* Decorative Glow */}
+    <div
+      className="
+        absolute
+        -bottom-20
+        left-1/2
+        -translate-x-1/2
+        w-60
+        h-60
+        rounded-full
+        bg-[#0E8F6F]/20
+        blur-[80px]
+      "
+    />
+
+    {/* Left Arrow */}
+    <button
+      onClick={prevSlide}
+      className="
+        absolute
+        left-4
+        top-1/2
+        -translate-y-1/2
+        w-10
+        h-10
+        rounded-full
+        border
+        border-white/15
+        bg-white/10
+        backdrop-blur-xl
+        flex
+        items-center
+        justify-center
+        text-white
+        active:scale-95
+        transition
+      "
+    >
+      <ChevronLeft size={18} />
+    </button>
+
+    {/* Right Arrow */}
+    <button
+      onClick={nextSlide}
+      className="
+        absolute
+        right-4
+        top-1/2
+        -translate-y-1/2
+        w-10
+        h-10
+        rounded-full
+        border
+        border-white/15
+        bg-white/10
+        backdrop-blur-xl
+        flex
+        items-center
+        justify-center
+        text-white
+        active:scale-95
+        transition
+      "
+    >
+      <ChevronRight size={18} />
+    </button>
+
+    {/* Bottom Content */}
+    <div className="absolute bottom-8 left-6 right-6">
+
+      
+
+      <h3
+        className="
+          mt-4
+          text-[22px]
+          font-bold
+          text-white
+          leading-none
+        "
+      >
+        {mobileTeam[currentSlide].name}
+      </h3>
+
+      <p
+        className="
+          mt-1
+          text-[12px]
+          text-white/70
+        "
+      >
+        {mobileTeam[currentSlide].role}
+      </p>
+
+    </div>
+
+    {/* Floating Indicators */}
+    <div
+      className="
+        absolute
+        bottom-5
+        left-1/2
+        -translate-x-1/2
+        flex
+        gap-2
+      "
+    >
+      {mobileTeam.map((_, index) => (
+        <button
+          key={index}
+          onClick={() => setCurrentSlide(index)}
+          className={`
+            transition-all
+            duration-500
+            rounded-full
+
+            ${
+              currentSlide === index
+                ? "w-8 h-2 bg-[#0E8F6F]"
+                : "w-2 h-2 bg-white/40"
+            }
+          `}
+        />
+      ))}
+    </div>
+
+  </div>
+
+</div>
+
+      {/* Right Image Collage */}
+      <div className="hidden lg:flex justify-center lg:justify-end">
+
+  <div className="grid grid-cols-3 gap-6 max-w-[720px]">
+
+    {/* Left Top */}
+    <div className="flex justify-end items-end">
+      <div className="group relative w-40 h-56 rounded-[60px] overflow-hidden shadow-xl cursor-pointer">
+        <img
+          src={Ayush}
+          alt="Ayush Patel"
+          className="w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 translate-y-full group-hover:translate-y-0 transition-all duration-500">
+          <h4 className="text-white text-sm font-semibold">Ayush Patel</h4>
+          <p className="text-white/80 text-xs">Lead Developer</p>
         </div>
+      </div>
+    </div>
+
+    {/* Top Center */}
+    <div className="flex justify-center">
+      <div className="group relative w-40 h-40 rounded-full overflow-hidden shadow-xl cursor-pointer">
+        <img
+          src={Atasi}
+          alt="Atasi Pradhan"
+          className="w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-all duration-500">
+          <h4 className="text-white text-sm bottom-2 font-semibold">Atasi Pradhan</h4>
+          <p className="text-white/80 bottom-2 text-xs">AI Developer</p>
+        </div>
+      </div>
+    </div>
+
+    {/* Right Top */}
+    <div className="flex justify-start items-end">
+      <div className="group relative w-40 h-56 rounded-[60px] overflow-hidden shadow-xl cursor-pointer">
+        <img
+          src={Priyanka}
+          alt="Priyanka Sahu"
+          className="w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 translate-y-full group-hover:translate-y-0 transition-all duration-500">
+          <h4 className="text-white text-sm font-semibold">Priyanka Sahu</h4>
+          <p className="text-white/80 text-xs">Data Scientist</p>
+        </div>
+      </div>
+    </div>
+
+    {/* Bottom Left */}
+     <div className="flex justify-end">
+      <div className="group relative w-40 h-32 rounded-[50px] overflow-hidden shadow-xl cursor-pointer">
+        <img
+          src={Amiya}
+          alt="Amiya Samal"
+          className="w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-all duration-500">
+          <h4 className="text-white text-sm font-semibold">Amiya Samal</h4>
+          <p className="text-white/80 text-xs">Backend Developer</p>
+        </div>
+      </div>
+    </div>
+    
+
+    {/* Center */}
+    <div className="-mt-16 flex justify-center z-10">
+      <div className="group relative w-48 h-72 rounded-[70px] overflow-hidden border-[6px] border-white shadow-2xl cursor-pointer">
+        <img
+          src={Uttam}
+          alt="Uttam Kumar"
+          className="w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 translate-y-full group-hover:translate-y-0 transition-all duration-500">
+          <h4 className="text-white text-base font-semibold">Uttam Kumar</h4>
+          <p className="text-white/80 text-sm">Tech Head</p>
+        </div>
+      </div>
+    </div>
+
+    {/* Bottom Right */}
+    <div className="flex justify-start">
+      <div className="group relative w-40 h-32 rounded-[50px] overflow-hidden shadow-xl cursor-pointer">
+        <img
+          src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=800&q=80"
+          alt="Daniel Smith"
+          className="w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-all duration-500">
+          <h4 className="text-white text-sm font-semibold">Daniel Smith</h4>
+          <p className="text-white/80 text-xs">Marketing Lead</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+    </div>
+
+  </div>
+</section>
+       
       </div>
     </div>
   );
