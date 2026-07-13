@@ -10,7 +10,8 @@ import Ayush from "../../assets/images/Ayush.png";
 import Priyanka from "../../assets/images/Priyanka_Wenexa.jpeg";
 import Uttam from "../../assets/images/Uttam_Wenexa.jpeg";
 import Atasi from "../../assets/images/Atasi_Wenexa.jpeg";
-import Amiya from "../../assets/images/Amiya_Wenexa.jpeg"
+import Amiya from "../../assets/images/Amiya_Wenexa.jpeg";
+import Gaurav from "../../assets/images/Gaurav_Wenexa.png"
 
 const values = [
   {
@@ -68,6 +69,12 @@ const mobileTeam = [
     role: "AI Developer",
     image:
       Atasi
+  },
+  {
+    name: "Gaurav Kumar",
+    role: "Backend Developer",
+    image:
+      Gaurav
   },
 ];
 
@@ -1036,14 +1043,14 @@ useEffect(() => {
     <div className="flex justify-start">
       <div className="group relative w-40 h-32 rounded-[50px] overflow-hidden shadow-xl cursor-pointer">
         <img
-          src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=800&q=80"
-          alt="Daniel Smith"
+          src={Gaurav}
+          alt="Gaurav Kumar"
           className="w-full h-full object-cover"
         />
 
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-all duration-500">
-          <h4 className="text-white text-sm font-semibold">Daniel Smith</h4>
-          <p className="text-white/80 text-xs">Marketing Lead</p>
+          <h4 className="text-white text-sm font-semibold">Gaurav Kumar</h4>
+          <p className="text-white/80 text-xs">Backend Developer</p>
         </div>
       </div>
     </div>
