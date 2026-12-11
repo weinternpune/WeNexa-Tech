@@ -17,7 +17,6 @@ const navLinks = [
       { label: "Custom Software", href: "/services#custom" },
     ],
   },
-  { label: "Our Work", href: "/portfolio" },
   { label: "Products", href: "/products" },
   { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
