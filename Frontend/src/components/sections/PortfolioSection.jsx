@@ -1,62 +1,93 @@
 import { useState } from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import aviraBillingImage from "../../assets/images/Portfolio/avira-billing.png";
+import aviraEcommerceImage from "../../assets/images/Portfolio/avira-ecommerce.png";
+import indiaPlAppImage from "../../assets/images/Portfolio/indiapl-app.png";
+import protalentishImage from "../../assets/images/Portfolio/protalentish.png";
+import ratanJewellersImage from "../../assets/images/Portfolio/RatanJewellery.png";
+import weInternImage from "../../assets/images/Portfolio/weintern.png";
 
-const categories = ["All", "Web", "Mobile", "SaaS", "AI"];
+const categories = ["All", "Web", "Mobile", "SaaS", "AI", "Custom"];
 
 const projects = [
   {
-    id: 1,
+    id: "weintern",
     category: "Web",
-    title: "RetailPro E-Commerce Platform",
-    client: "RetailPro India",
-    desc: "Full-stack e-commerce with inventory management, multi-vendor support, and real-time analytics dashboard.",
-    tags: ["Next.js", "Node.js", "PostgreSQL", "AWS"],
-    result: "3× revenue increase in 6 months",
+    image: weInternImage,
+    imageAspectRatio: 1600 / 692,
+    imageAlt: "WeIntern EdTech platform website.",
+    caption: "MERN Stack: MongoDB · Express.js · React · Node.js",
+    title: "WeIntern – EdTech Platform",
+    desc: "A platform offering students learning, internships, and practical project opportunities.",
+    href: "https://we-intern.in/",
+    external: true,
+    linkLabel: "Visit live site",
   },
   {
-    id: 2,
+    id: "ratan-jewellers",
+    category: "Web",
+    image: ratanJewellersImage,
+    imageAspectRatio: 1897 / 926,
+    imageAlt:
+      "Ratan Jewellers – Premium jewellery collections showcased on an elegant e-commerce website.",
+    caption: "MERN Stack: MongoDB · Express.js · React · Node.js",
+    title: "Ratan Jewellers – Jewellery E-Commerce Website",
+    desc: "An elegant jewellery e-commerce website showcasing exclusive collections with a premium design, intuitive navigation, and a seamless shopping experience.",
+    href: "https://ratanjeweller.in/",
+    external: true,
+    linkLabel: "Visit live site",
+  },
+  {
+    id: "mobile",
     category: "Mobile",
-    title: "HealthPlus Patient App",
-    client: "HealthPlus Clinics",
-    desc: "Cross-platform mobile app for appointments, reports, and video consultations.",
-    tags: ["Flutter", "Firebase", "WebRTC"],
-    result: "10K+ downloads",
+    image: indiaPlAppImage,
+    imageAspectRatio: 1672 / 941,
+    imageAlt: "IndiaPL mobile application displayed on a smartphone",
+    caption: "Home services | jobs | bookings",
+    title: "IndiaPL - Home Service & Jobs",
+    desc: "A smarter way to manage everyday needs. Discover trusted home services, book skilled professionals, and explore job opportunities—all in one convenient platform.",
+    href: "https://play.google.com/store/apps/details?id=com.protalentishindia.customer",
+    external: true,
+    linkLabel: "Get it on Google Play",
   },
   {
-    id: 3,
+    id: "saas",
     category: "SaaS",
-    title: "NexaBill Platform",
-    client: "StartupHub",
-    desc: "GST invoicing and subscription billing SaaS system.",
-    tags: ["Node.js", "MongoDB", "Razorpay"],
-    result: "200+ businesses onboarded",
+    image: aviraBillingImage,
+    imageAspectRatio: 1892 / 912,
+    imageAlt: "Avira jewellery billing and inventory software",
+    caption: "Avira | GST billing & payments",
+    title: "Avira - Simplify Your Billing",
+    desc: "Create GST invoices, manage payments, and track your business finances—all in one place.",
+    href: "https://jwellery-dashboard-pos.vercel.app/login",
+    external: true,
+    linkLabel: "Open Avira Billing",
   },
   {
-    id: 4,
-    category: "AI",
-    title: "AI Document Processor",
-    client: "LegalEdge",
-    desc: "AI-powered document summarization and analysis.",
-    tags: ["Python", "OpenAI", "LangChain"],
-    result: "80% faster processing",
-  },
-  {
-    id: 5,
+    id: "avira-ecommerce",
     category: "Web",
-    title: "ManufactX Dashboard",
-    client: "ManufactX",
-    desc: "Industrial analytics dashboard with real-time metrics.",
-    tags: ["React", "D3.js"],
-    result: "Improved efficiency by 40%",
+    image: aviraEcommerceImage,
+    imageAspectRatio: 1880 / 927,
+    imageAlt: "Avira jewellery e-commerce storefront",
+    caption: "Avira | Jewellery e-commerce",
+    title: "Avira - Online Jewellery Store",
+    desc: "A premium online storefront for exploring Avira's jewellery collections and shopping its latest designs.",
+    href: "/services#web",
+    linkLabel: "Explore web development",
   },
   {
-    id: 6,
-    category: "Mobile",
-    title: "LogiTrack App",
-    client: "LogiTrack",
-    desc: "Fleet tracking and logistics optimization app.",
-    tags: ["React Native", "Maps API"],
-    result: "Reduced delivery time by 25%",
+    id: "custom",
+    category: "Custom",
+    image: protalentishImage,
+    imageAspectRatio: 1900 / 916,
+    imageAlt: "IndiaPL admin panel for managing customers, bookings, and service professionals",
+    caption: "IndiaPL | Custom admin panel",
+    title: "IndiaPL - Service Management Admin Panel",
+    desc: "Manage customers, bookings, and service professionals from one centralized admin dashboard.",
+    href: "https://protalentishindia.com/",
+    external: true,
+    linkLabel: "Visit live site",
   },
 ];
 
@@ -205,171 +236,65 @@ export default function PortfolioSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5">
+        <div className="mx-auto grid max-w-[1040px] grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
           {filteredProjects.map((project) => (
-            <div
-  key={project.id}
-  className="
-    group
-    relative
-    overflow-hidden
-    rounded-[24px]
-    border
-    border-[#0E8F6F]/20
-    backdrop-blur-3xl
-    transition-all
-    duration-500
-    hover:-translate-y-2
-    hover:shadow-[0_30px_70px_rgba(0,0,0,0.18)]
-    flex
-    flex-col
-    h-full
-  "
-  style={{
-    background: `
-      linear-gradient(
-        150deg,
-        rgba(255,255,255,0.88) 0%,
-        rgba(242,255,250,0.92) 35%,
-        rgba(224,250,242,0.88) 100%
-      )
-    `,
-    boxShadow:
-      "0 15px 40px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.75)",
-  }}
->
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700 bg-[radial-gradient(circle_at_top_left,rgba(14,143,111,0.08),transparent_45%)]" />
-              <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#0E8F6F]/30 to-transparent" />
+            <article
+              key={project.id}
+              className="group relative grid h-full grid-cols-1 overflow-hidden rounded-[24px] border border-[#0E8F6F]/15 bg-white shadow-[0_14px_38px_rgba(15,23,42,0.07)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_65px_rgba(15,23,42,0.14)]"
+            >
+              <div
+                className="relative w-full overflow-hidden bg-[#e8f2ef]"
+                style={{ aspectRatio: project.imageAspectRatio }}
+              >
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-full w-full object-contain transition duration-500 group-hover:brightness-105"
+                />
+              </div>
 
-              <div className="relative z-10 p-4 sm:p-5 flex flex-col h-full justify-between">
-                {/* Top Content */}
-                <div>
-                  {/* Category */}
-                  <div className="inline-flex items-center gap-2 w-fit px-3 py-1.5 rounded-full bg-[#0E8F6F]/8 border border-[#0E8F6F]/10 text-[#0E8F6F] text-[11px] uppercase tracking-[0.18em] font-semibold">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#0E8F6F]" />
+              <div className="flex min-w-0 flex-col bg-[linear-gradient(145deg,#ffffff_0%,#fbfefc_55%,#f1faf6_100%)] p-3 sm:p-4">
+                <p className="line-clamp-3 text-[8px] font-semibold uppercase leading-relaxed tracking-[0.1em] text-[#0E8F6F] sm:text-[9px]">
+                  {project.caption}
+                </p>
+                <h3 className="mt-2 text-[13px] font-bold leading-snug tracking-tight text-[#0f172a] sm:text-sm line-clamp-3">
+                  {project.title}
+                </h3>
+                <p className="mt-2 flex-1 text-[10px] leading-relaxed text-[#0f172a]/65 line-clamp-4 sm:text-[11px]">
+                  {project.desc}
+                </p>
+
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#0f172a]/[0.07] pt-2">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#0E8F6F]/15 bg-[#0E8F6F]/[0.05] px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.12em] text-[#0E8F6F] sm:text-[9px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0E8F6F]" />
                     {project.category}
-                  </div>
-
-                  {/* Title */}
-                  <h3
-                    className="
-              mt-3
-              text-[#0f172a]
-              text-[14px]
-              sm:text-[14px]
-              lg:text-[16px]
-              font-bold
-              leading-tight
-              tracking-tight
-            "
-                  >
-                    {project.title}
-                  </h3>
-
-                  {/* Client */}
-                  <p className="mt-1.5 text-[#0f172a]/45 text-sm">
-                    {project.client}
-                  </p>
-
-                  {/* Description */}
-                  <p
-                    className="
-              mt-3
-              text-[#0f172a]/65
-              text-[14px]
-              leading-relaxed
-              line-clamp-3
-            "
-                  >
-                    {project.desc}
-                  </p>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mt-4">
-                    {project.tags.map((tag, index) => (
-                      <span
-                        key={index}
-                        className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  px-2.5
-                  py-1
-                  rounded-full
-                  bg-[#0f172a]/5
-                  border
-                  border-[#0f172a]/8
-                  text-[#0f172a]/70
-                  text-[11px]
-                  font-medium
-                  whitespace-nowrap
-                "
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div
-                  className="
-            mt-5
-            relative
-            overflow-hidden
-            rounded-[14px]
-            bg-[#041b17]
-            px-3.5
-            py-2.5
-          "
-                >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,143,111,0.18),transparent_50%)]" />
-
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="text-[10px] uppercase tracking-[0.15em] text-white/40">
-                        Result
-                      </div>
-
-                      <div className="text-[#4ade80] text-xs font-semibold truncate">
-                        {project.result}
-                      </div>
-                    </div>
-
-                    <button
-                      className="
-                shrink-0
-                group/btn
-                w-9
-                h-9
-                rounded-lg
-                bg-white/5
-                border
-                border-white/10
-                flex
-                items-center
-                justify-center
-                transition-all
-                duration-300
-                hover:bg-[#0E8F6F]
-                hover:border-[#0E8F6F]
-              "
+                  </span>
+                  {project.external ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.linkLabel}: ${project.title}`}
+                      className="group/link inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#041b17] px-3 py-2 text-[10px] font-semibold text-white transition-all duration-300 hover:bg-[#0E8F6F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E8F6F] sm:text-[11px]"
                     >
-                      <ArrowRight
-                        className="
-                  w-4
-                  h-4
-                  text-white
-                  transition-transform
-                  duration-300
-                  group-hover/btn:translate-x-1
-                "
-                      />
-                    </button>
-                  </div>
+                      {project.linkLabel}
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                    </a>
+                  ) : (
+                    <Link
+                      to={project.href}
+                      aria-label={`${project.linkLabel}: ${project.title}`}
+                      className="group/link inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#041b17] px-3 py-2 text-[10px] font-semibold text-white transition-all duration-300 hover:bg-[#0E8F6F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E8F6F] sm:text-[11px]"
+                    >
+                      {project.linkLabel}
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                    </Link>
+                  )}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
