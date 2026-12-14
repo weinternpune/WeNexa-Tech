@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import foot_logo from "../../assets/images/Wenexa-footer-logo.png";
@@ -123,7 +123,7 @@ export default function Footer() {
           setStatus({ type: "", message: "" });
         }, 5000);
       }
-    } catch (error) {
+    } catch {
       setStatus({
         type: "error",
         message: "Subscription failed. Please try again.",
