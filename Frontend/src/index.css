@@ -88,3 +88,9 @@ select:-webkit-autofill:focus {
 body{
   background-color:#fff;
 }
+
+footer a:focus:not(:focus-visible),
+footer button:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}

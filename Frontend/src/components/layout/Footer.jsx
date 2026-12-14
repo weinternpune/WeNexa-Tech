@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import foot_logo from "../../assets/images/Wenexa-footer-logo.png";
@@ -123,7 +123,7 @@ export default function Footer() {
           setStatus({ type: "", message: "" });
         }, 5000);
       }
-    } catch (error) {
+    } catch {
       setStatus({
         type: "error",
         message: "Subscription failed. Please try again.",
@@ -593,19 +593,23 @@ export default function Footer() {
             </p>
 
             <motion.div
-              animate={{
-                opacity: [0.6, 1, 0.6],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-              }}
-              className="flex items-center gap-2 text-white/20 text-xs sm:text-sm"
+              whileHover={{ y: -2, scale: 1.025 }}
+              transition={{ type: "spring", stiffness: 360, damping: 24 }}
+              className="group relative isolate inline-flex overflow-hidden rounded-full border border-white/10 bg-white/[0.045] px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_28px_rgba(0,0,0,0.22)] backdrop-blur-xl transition-colors hover:border-[#5eead4]/35 hover:bg-white/[0.07] sm:px-5"
             >
-              <span>Powered by</span>
-
-              <span className="text-[#0F5C4D] font-medium">
-                WeIntern
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(110deg,transparent_20%,rgba(255,255,255,0.14)_48%,transparent_72%)] transition-transform duration-700 group-hover:translate-x-full motion-reduce:transition-none"
+              />
+              <span className="relative inline-flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#5eead4] shadow-[0_0_10px_rgba(94,234,212,0.8)]" />
+                <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/65 sm:text-[11px]">
+                  Powered by
+                </span>
+                <span className="h-3.5 w-px bg-white/15" />
+                <span className="bg-gradient-to-r from-[#d1fae5] via-[#5eead4] to-[#a5f3fc] bg-clip-text text-xs font-semibold tracking-wide text-transparent sm:text-sm">
+                  WeIntern
+                </span>
               </span>
             </motion.div>
           </motion.div>
