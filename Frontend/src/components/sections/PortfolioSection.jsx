@@ -17,9 +17,9 @@ const projects = [
     image: weInternImage,
     imageAspectRatio: 1600 / 692,
     imageAlt: "WeIntern EdTech platform website.",
-    caption: "MERN Stack: MongoDB · Express.js · React · Node.js",
+    caption: "Learning · Internships · Projects",
     title: "WeIntern – EdTech Platform",
-    desc: "A platform offering students learning, internships, and practical project opportunities.",
+    desc: "Students build practical skills through learning, internships, and live projects, gaining hands-on experience to prepare for their future careers and build confidence for opportunities in tech.",
     href: "https://we-intern.in/",
     external: true,
     linkLabel: "Visit live site",
@@ -31,7 +31,7 @@ const projects = [
     imageAspectRatio: 1897 / 926,
     imageAlt:
       "Ratan Jewellers – Premium jewellery collections showcased on an elegant e-commerce website.",
-    caption: "MERN Stack: MongoDB · Express.js · React · Node.js",
+    caption: "Jewellery · Online Store",
     title: "Ratan Jewellers – Jewellery E-Commerce Website",
     desc: "An elegant jewellery e-commerce website showcasing exclusive collections with a premium design, intuitive navigation, and a seamless shopping experience.",
     href: "https://ratanjeweller.in/",
@@ -58,7 +58,7 @@ const projects = [
     imageAspectRatio: 1892 / 912,
     imageAlt: "Avira jewellery billing and inventory software",
     caption: "Avira | GST billing & payments",
-    title: "Avira - Simplify Your Billing",
+    title: "Avira – Smart Scanning, Faster Billing.",
     desc: "Create GST invoices, manage payments, and track your business finances—all in one place.",
     href: "https://jwellery-dashboard-pos.vercel.app/login",
     external: true,
@@ -73,8 +73,9 @@ const projects = [
     caption: "Avira | Jewellery e-commerce",
     title: "Avira - Online Jewellery Store",
     desc: "A premium online storefront for exploring Avira's jewellery collections and shopping its latest designs.",
-    href: "/services#web",
-    linkLabel: "Explore web development",
+    href: "https://avira-jewellers-store.vercel.app/",
+    external: true,
+    linkLabel: "Visit live site",
   },
   {
     id: "custom",
@@ -236,14 +237,14 @@ export default function PortfolioSection() {
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-[1040px] grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
+        <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="group relative grid h-full grid-cols-1 overflow-hidden rounded-[24px] border border-[#0E8F6F]/15 bg-white shadow-[0_14px_38px_rgba(15,23,42,0.07)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_65px_rgba(15,23,42,0.14)]"
+              className="group relative grid h-full grid-cols-1 overflow-hidden rounded-[24px] border border-[#d8e2e8] bg-white shadow-[0_0_0_1px_rgba(15,23,42,0.035),0_10px_28px_rgba(15,23,42,0.08)] transition-all duration-500 hover:-translate-y-1 hover:border-[#c6d7dc] hover:shadow-[0_0_0_1px_rgba(15,23,42,0.04),0_18px_38px_rgba(15,23,42,0.12)]"
             >
               <div
-                className="relative w-full overflow-hidden bg-[#e8f2ef]"
+                className="relative w-full overflow-hidden bg-[#e8f2ef] xl:max-h-[185px]"
                 style={{ aspectRatio: project.imageAspectRatio }}
               >
                 <img
@@ -251,11 +252,11 @@ export default function PortfolioSection() {
                   alt={project.imageAlt}
                   loading="lazy"
                   decoding="async"
-                  className="block h-full w-full object-contain transition duration-500 group-hover:brightness-105"
+                  className={`block h-full w-full ${project.id === "mobile" ? "object-cover" : "object-contain"} transition duration-500 group-hover:brightness-105`}
                 />
               </div>
 
-              <div className="flex min-w-0 flex-col bg-[linear-gradient(145deg,#ffffff_0%,#fbfefc_55%,#f1faf6_100%)] p-3 sm:p-4">
+              <div className="flex min-w-0 flex-col bg-[linear-gradient(145deg,#ffffff_0%,#fbfefc_55%,#f1faf6_100%)] p-3 sm:p-4 xl:p-3">
                 <p className="line-clamp-3 text-[8px] font-semibold uppercase leading-relaxed tracking-[0.1em] text-[#0E8F6F] sm:text-[9px]">
                   {project.caption}
                 </p>

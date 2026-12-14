@@ -1,17 +1,22 @@
-import { ArrowRight, Target, Zap, Heart, Globe } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Target,
+  Zap,
+  Heart,
+  Globe,
+} from "lucide-react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 import founderImage1 from "../../assets/images/Founder_WeIntern.jpg";
 import CoFounder from "../../assets/images/Co-founder & Hr Wenexa.jpg";
 import Ayush from "../../assets/images/Ayush.png";
-import Priyanka from "../../assets/images/Priyanka_Wenexa.jpeg";
 import Uttam from "../../assets/images/Uttam_Wenexa.jpeg";
 import Atasi from "../../assets/images/Atasi_Wenexa.jpeg";
-import Amiya from "../../assets/images/Amiya_Wenexa.jpeg";
-import Gaurav from "../../assets/images/Gaurav_Wenexa.png"
+import Nitish from "../../assets/images/Nitish.png";
 
 const values = [
   {
@@ -36,46 +41,33 @@ const values = [
   },
 ];
 
-const stats = [
-  { value: "50+", label: "Projects Delivered" },
-  { value: "30+", label: "Global Clients" },
-  { value: "5+", label: "Products Built" },
-  { value: "3+", label: "Countries Served" },
-];
-const mobileTeam = [
+const teamMembers = [
   {
     name: "Ayush Patel",
-    role: "Lead Developer",
+    role: "Developer",
     image: Ayush,
   },
   {
-    name: "Priyanka Sahu",
-    role: "Data Scientist",
-    image: Priyanka,
+    name: "Atasi Pradhan",
+    role: "AI Engineer",
+    image: Atasi,
   },
   {
     name: "Uttam Kumar",
-    role: "Technology Head",
+    role: "Tech Head",
     image: Uttam,
   },
   {
-    name: "Amiya Samal",
-    role: "Backend Developer",
-    image:
-      Amiya
+    name: "Nitish Barik",
+    role: "Full Stack Developer",
+    image: Nitish,
   },
-  {
-    name: "Atasi Pradhan",
-    role: "AI Developer",
-    image:
-      Atasi
-  },
-  {
-    name: "Gaurav Kumar",
-    role: "Backend Developer",
-    image:
-      Gaurav
-  },
+];
+const mobileTeamMembers = [
+  teamMembers[2],
+  teamMembers[0],
+  teamMembers[1],
+  teamMembers[3],
 ];
 
 const fadeUp = {
@@ -101,25 +93,39 @@ const stagger = {
 };
 
 export default function AboutPage() {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [activeTeamIndex, setActiveTeamIndex] = useState(0);
+  const activeTeamMember = mobileTeamMembers[activeTeamIndex];
 
-const nextSlide = () => {
-  setCurrentSlide((prev) => (prev + 1) % mobileTeam.length);
-};
+  useEffect(() => {
+    const mobileScreen = window.matchMedia("(max-width: 767px)");
+    let timer;
 
-const prevSlide = () => {
-  setCurrentSlide((prev) =>
-    prev === 0 ? mobileTeam.length - 1 : prev - 1
-  );
-};
+    const updateAutoSlide = () => {
+      window.clearInterval(timer);
+      if (mobileScreen.matches) {
+        timer = window.setInterval(() => {
+          setActiveTeamIndex((index) => (index + 1) % mobileTeamMembers.length);
+        }, 3500);
+      }
+    };
 
-useEffect(() => {
-  const timer = setInterval(() => {
-    nextSlide();
-  }, 3500);
+    updateAutoSlide();
+    mobileScreen.addEventListener("change", updateAutoSlide);
 
-  return () => clearInterval(timer);
-}, []);
+    return () => {
+      window.clearInterval(timer);
+      mobileScreen.removeEventListener("change", updateAutoSlide);
+    };
+  }, []);
+
+  const showPreviousTeamMember = () => {
+    setActiveTeamIndex((index) => (index - 1 + mobileTeamMembers.length) % mobileTeamMembers.length);
+  };
+
+  const showNextTeamMember = () => {
+    setActiveTeamIndex((index) => (index + 1) % mobileTeamMembers.length);
+  };
+
   return (
     <div className="relative overflow-hidden bg-white pt-20 md:pt-28 pb-16 md:pb-24">
       {/* BACKGROUND */}
@@ -697,7 +703,7 @@ useEffect(() => {
 <section className="py-10 sm:py-10 lg:py-10">
   <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
-    <div className="grid lg:grid-cols-2 gap-14 lg:gap-16 xl:gap-24 items-center">
+    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] xl:gap-12">
 
       
      {/* Left Content */}
@@ -778,286 +784,97 @@ useEffect(() => {
 </div>
 
 
-{/* Premium Mobile Team Card */}
-<div className="lg:hidden mt-0 flex justify-center">
+      {/* Mobile team slider */}
+      <div className="mx-auto w-full max-w-[360px] md:hidden">
+        <div className="relative h-[430px] overflow-hidden rounded-[34px] border-[5px] border-white bg-[#0f172a] shadow-[0_30px_70px_rgba(15,23,42,0.18)]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeTeamMember.name}
+              initial={{ opacity: 0, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.985 }}
+              transition={{ duration: 0.22 }}
+              className="absolute inset-0"
+            >
+              <img
+                src={activeTeamMember.image}
+                alt={activeTeamMember.name}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/95 via-[#020617]/15 to-transparent" />
+              <div className="absolute bottom-12 left-6 right-6 text-center" aria-live="polite">
+                <h3 className="text-xl font-bold leading-tight text-white">
+                  {activeTeamMember.name}
+                </h3>
+                <p className="mt-1 text-sm text-white/80">
+                  {activeTeamMember.role}
+                </p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
 
-  <div
-    className="
-      relative
-      w-full
-      max-w-[320px]
-      h-[430px]
-      overflow-hidden
-      rounded-[34px]
-      shadow-[0_30px_70px_rgba(15,23,42,0.18)]
-      bg-[#0f172a]
-      group
-    "
-  >
+          <button
+            type="button"
+            onClick={showPreviousTeamMember}
+            aria-label="Previous team member"
+            className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/25 text-white backdrop-blur-md transition hover:bg-black/45 active:scale-95"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            type="button"
+            onClick={showNextTeamMember}
+            aria-label="Next team member"
+            className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/25 text-white backdrop-blur-md transition hover:bg-black/45 active:scale-95"
+          >
+            <ChevronRight size={20} />
+          </button>
 
-    {/* Image */}
-    <img
-      src={mobileTeam[currentSlide].image}
-      alt={mobileTeam[currentSlide].name}
-      className="
-        absolute
-        inset-0
-        w-full
-        h-full
-        object-cover
-        transition-all
-        duration-700
-        group-hover:scale-[1.04]
-      "
-    />
-
-    {/* Gradient */}
-    <div
-      className="
-        absolute
-        inset-0
-        bg-gradient-to-t
-        from-[#020617]
-        via-[#020617]/25
-        to-transparent
-      "
-    />
-
-    {/* Decorative Glow */}
-    <div
-      className="
-        absolute
-        -bottom-20
-        left-1/2
-        -translate-x-1/2
-        w-60
-        h-60
-        rounded-full
-        bg-[#0E8F6F]/20
-        blur-[80px]
-      "
-    />
-
-    {/* Left Arrow */}
-    <button
-      onClick={prevSlide}
-      className="
-        absolute
-        left-4
-        top-1/2
-        -translate-y-1/2
-        w-10
-        h-10
-        rounded-full
-        border
-        border-white/15
-        bg-white/10
-        backdrop-blur-xl
-        flex
-        items-center
-        justify-center
-        text-white
-        active:scale-95
-        transition
-      "
-    >
-      <ChevronLeft size={18} />
-    </button>
-
-    {/* Right Arrow */}
-    <button
-      onClick={nextSlide}
-      className="
-        absolute
-        right-4
-        top-1/2
-        -translate-y-1/2
-        w-10
-        h-10
-        rounded-full
-        border
-        border-white/15
-        bg-white/10
-        backdrop-blur-xl
-        flex
-        items-center
-        justify-center
-        text-white
-        active:scale-95
-        transition
-      "
-    >
-      <ChevronRight size={18} />
-    </button>
-
-    {/* Bottom Content */}
-    <div className="absolute bottom-8 left-6 right-6">
-
-      
-
-      <h3
-        className="
-          mt-4
-          text-[22px]
-          font-bold
-          text-white
-          leading-none
-        "
-      >
-        {mobileTeam[currentSlide].name}
-      </h3>
-
-      <p
-        className="
-          mt-1
-          text-[12px]
-          text-white/70
-        "
-      >
-        {mobileTeam[currentSlide].role}
-      </p>
-
-    </div>
-
-    {/* Floating Indicators */}
-    <div
-      className="
-        absolute
-        bottom-5
-        left-1/2
-        -translate-x-1/2
-        flex
-        gap-2
-      "
-    >
-      {mobileTeam.map((_, index) => (
-        <button
-          key={index}
-          onClick={() => setCurrentSlide(index)}
-          className={`
-            transition-all
-            duration-500
-            rounded-full
-
-            ${
-              currentSlide === index
-                ? "w-8 h-2 bg-[#0E8F6F]"
-                : "w-2 h-2 bg-white/40"
-            }
-          `}
-        />
-      ))}
-    </div>
-
-  </div>
-
-</div>
-
-      {/* Right Image Collage */}
-      <div className="hidden lg:flex justify-center lg:justify-end">
-
-  <div className="grid grid-cols-3 gap-6 max-w-[720px]">
-
-    {/* Left Top */}
-    <div className="flex justify-end items-end">
-      <div className="group relative w-40 h-56 rounded-[60px] overflow-hidden shadow-xl cursor-pointer">
-        <img
-          src={Ayush}
-          alt="Ayush Patel"
-          className="w-full h-full object-cover"
-        />
-
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 translate-y-full group-hover:translate-y-0 transition-all duration-500">
-          <h4 className="text-white text-sm font-semibold">Ayush Patel</h4>
-          <p className="text-white/80 text-xs">Lead Developer</p>
+          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+            {mobileTeamMembers.map((member, index) => (
+              <button
+                key={member.name}
+                type="button"
+                onClick={() => setActiveTeamIndex(index)}
+                aria-label={`Show ${member.name}`}
+                aria-pressed={activeTeamIndex === index}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  activeTeamIndex === index ? "w-7 bg-white" : "w-2 bg-white/50"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
-    </div>
 
-    {/* Top Center */}
-    <div className="flex justify-center">
-      <div className="group relative w-40 h-40 rounded-full overflow-hidden shadow-xl cursor-pointer">
-        <img
-          src={Atasi}
-          alt="Atasi Pradhan"
-          className="w-full h-full object-cover"
-        />
-
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-all duration-500">
-          <h4 className="text-white text-sm bottom-2 font-semibold">Atasi Pradhan</h4>
-          <p className="text-white/80 bottom-2 text-xs">AI Developer</p>
-        </div>
+      {/* Tablet and desktop team collage */}
+      <div className="hidden grid-cols-2 items-start gap-3 sm:gap-4 md:grid lg:-ml-3 lg:w-[calc(100%+0.75rem)] xl:-ml-4 xl:w-[calc(100%+1rem)] xl:grid-cols-4">
+        {teamMembers.map(({ name, role, image }, index) => (
+          <motion.div
+            key={name}
+            className={`group relative h-[280px] overflow-hidden rounded-[48px] border-[5px] border-white bg-white shadow-[0_18px_40px_rgba(15,23,42,0.16)] sm:h-[320px] xl:h-[300px] ${
+              index === 1 ? "xl:mt-10 xl:h-[330px]" : "xl:-mt-2"
+            }`}
+            whileHover={{ y: -6, scale: 1.025 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ type: "spring", stiffness: 300, damping: 22 }}
+          >
+            <img
+              src={image}
+              alt={name}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-2 pb-3 pt-12 text-center sm:px-3 sm:pb-4">
+              <h3 className="text-xs font-semibold leading-tight text-white sm:text-sm">
+                {name}
+              </h3>
+              <p className="mt-1 text-[10px] leading-tight text-white/85 sm:text-xs">
+                {role}
+              </p>
+            </div>
+          </motion.div>
+        ))}
       </div>
-    </div>
-
-    {/* Right Top */}
-    <div className="flex justify-start items-end">
-      <div className="group relative w-40 h-56 rounded-[60px] overflow-hidden shadow-xl cursor-pointer">
-        <img
-          src={Priyanka}
-          alt="Priyanka Sahu"
-          className="w-full h-full object-cover"
-        />
-
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 translate-y-full group-hover:translate-y-0 transition-all duration-500">
-          <h4 className="text-white text-sm font-semibold">Priyanka Sahu</h4>
-          <p className="text-white/80 text-xs">Data Scientist</p>
-        </div>
-      </div>
-    </div>
-
-    {/* Bottom Left */}
-     <div className="flex justify-end">
-      <div className="group relative w-40 h-32 rounded-[50px] overflow-hidden shadow-xl cursor-pointer">
-        <img
-          src={Amiya}
-          alt="Amiya Samal"
-          className="w-full h-full object-cover"
-        />
-
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-all duration-500">
-          <h4 className="text-white text-sm font-semibold">Amiya Samal</h4>
-          <p className="text-white/80 text-xs">Backend Developer</p>
-        </div>
-      </div>
-    </div>
-    
-
-    {/* Center */}
-    <div className="-mt-16 flex justify-center z-10">
-      <div className="group relative w-48 h-72 rounded-[70px] overflow-hidden border-[6px] border-white shadow-2xl cursor-pointer">
-        <img
-          src={Uttam}
-          alt="Uttam Kumar"
-          className="w-full h-full object-cover"
-        />
-
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 translate-y-full group-hover:translate-y-0 transition-all duration-500">
-          <h4 className="text-white text-base font-semibold">Uttam Kumar</h4>
-          <p className="text-white/80 text-sm">Tech Head</p>
-        </div>
-      </div>
-    </div>
-
-    {/* Bottom Right */}
-    <div className="flex justify-start">
-      <div className="group relative w-40 h-32 rounded-[50px] overflow-hidden shadow-xl cursor-pointer">
-        <img
-          src={Gaurav}
-          alt="Gaurav Kumar"
-          className="w-full h-full object-cover"
-        />
-
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-all duration-500">
-          <h4 className="text-white text-sm font-semibold">Gaurav Kumar</h4>
-          <p className="text-white/80 text-xs">Backend Developer</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-</div>
     </div>
 
   </div>
